@@ -105,6 +105,10 @@
       {
         "language": "blade",
         "path": "./snippets/blade/output.json"
+      },
+      {
+        "language": "blade",
+        "path": "./snippets/blade/livewire.json"
       }
     ]
   }

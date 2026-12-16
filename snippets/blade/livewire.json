@@ -1,0 +1,92 @@
+{
+  "@livewire": {
+    "prefix": "bl:livewire",
+    "body": [
+      "@livewire('${1:counter}'${2:, ['${3:post}' => \\$${4:post}]})"
+    ],
+    "description": "Render a Livewire component with the directive"
+  },
+  "<livewire:...> tag": {
+    "prefix": "lw:tag",
+    "body": [
+      "<livewire:${1:counter}${2: :post=\"\\$${3:post}\"} />"
+    ],
+    "description": "Render a Livewire component as a tag"
+  },
+  "wire:model": {
+    "prefix": "lw:model",
+    "body": [
+      "wire:model=\"${1:title}\""
+    ],
+    "description": "Bind an input to a property (updates on the next request)"
+  },
+  "wire:model.live": {
+    "prefix": "lw:model-live",
+    "body": [
+      "wire:model.live${1:.debounce.${2:250ms}}=\"${3:search}\""
+    ],
+    "description": "Bind an input and update the server as you type"
+  },
+  "wire:model.blur": {
+    "prefix": "lw:model-blur",
+    "body": [
+      "wire:model.blur=\"${1:email}\""
+    ],
+    "description": "Bind an input and update the server when it loses focus"
+  },
+  "wire:click": {
+    "prefix": "lw:click",
+    "body": [
+      "wire:click=\"${1:increment}\""
+    ],
+    "description": "Call a component action on click"
+  },
+  "wire:submit form": {
+    "prefix": "lw:submit",
+    "body": [
+      "<form wire:submit=\"${1:save}\">",
+      "\t$0",
+      "",
+      "\t<button type=\"submit\">${2:Save}</button>",
+      "</form>"
+    ],
+    "description": "Form that calls an action on submit"
+  },
+  "wire:loading": {
+    "prefix": "lw:loading",
+    "body": [
+      "<div wire:loading${1: wire:target=\"${2:save}\"}>",
+      "\t${3:Saving...}",
+      "</div>"
+    ],
+    "description": "Element shown while a request is in flight"
+  },
+  "wire:navigate link": {
+    "prefix": "lw:navigate",
+    "body": [
+      "<a href=\"${1:/posts}\" wire:navigate>${2:Posts}</a>"
+    ],
+    "description": "Link that navigates without a full page load"
+  },
+  "wire:key": {
+    "prefix": "lw:key",
+    "body": [
+      "wire:key=\"${1:post}-{{ \\$${2:post}->id }}\""
+    ],
+    "description": "Unique key for elements inside a loop"
+  },
+  "wire:poll": {
+    "prefix": "lw:poll",
+    "body": [
+      "wire:poll${1:.${2:15s}}"
+    ],
+    "description": "Refresh the component on an interval"
+  },
+  "wire:confirm": {
+    "prefix": "lw:confirm",
+    "body": [
+      "wire:confirm=\"${1:Are you sure?}\""
+    ],
+    "description": "Ask for confirmation before running an action"
+  }
+}
