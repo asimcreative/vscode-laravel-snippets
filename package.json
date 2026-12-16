@@ -2,7 +2,7 @@
   "name": "laravel-modern-snippets",
   "displayName": "Laravel Modern Snippets",
   "description": "Snippets for Laravel 12 and 13: controllers, Eloquent, migrations, tests, Blade and Livewire 3.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "asimcreative",
   "icon": "images/icon.png",
   "galleryBanner": {

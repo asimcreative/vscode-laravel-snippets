@@ -29,16 +29,26 @@ Start typing a prefix and pick from the suggestion list (press `Ctrl+Space` to o
 
 ## Install
 
-The extension is packaged as a VSIX file.
+The extension is not on the VS Code Marketplace or Open VSX yet, so install it in one of these ways.
+
+**1. Download the VSIX from GitHub Releases (easiest).** Open the [latest release](https://github.com/asimcreative/vscode-laravel-snippets/releases/latest), download `laravel-modern-snippets-1.0.1.vsix`, then run:
+
+```bash
+code --install-extension laravel-modern-snippets-1.0.1.vsix
+```
+
+Or open the Extensions view, click the `...` menu and choose **Install from VSIX...**.
+
+**2. Build the VSIX yourself.**
 
 ```bash
 git clone https://github.com/asimcreative/vscode-laravel-snippets.git
 cd vscode-laravel-snippets
-npm run package          # runs npx @vscode/vsce package
-code --install-extension laravel-modern-snippets-1.0.0.vsix
+npx @vscode/vsce package   # or: npm run package
+code --install-extension laravel-modern-snippets-1.0.1.vsix
 ```
 
-You can also install the `.vsix` from the Extensions view: open the `...` menu and choose **Install from VSIX...**.
+**3. Copy the snippets without installing anything.** In VS Code run **Snippets: Configure Snippets**, pick `php` (or `blade`), and paste in the entries you want from the JSON files in [`snippets/php`](snippets/php) (or [`snippets/blade`](snippets/blade)). Updates are then up to you.
 
 ### Blade files need a Blade language mode
 
