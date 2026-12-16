@@ -32,6 +32,9 @@
     "pest",
     "snippets"
   ],
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\""
+  },
   "contributes": {
     "snippets": [
       {
