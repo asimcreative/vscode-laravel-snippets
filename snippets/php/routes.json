@@ -1,0 +1,99 @@
+{
+  "Route": {
+    "prefix": "lv:route",
+    "body": [
+      "Route::${1|get,post,put,patch,delete,options|}('${2:/posts}', [${3:PostController}::class, '${4:index}'])${5:->name('${6:posts.index}')};"
+    ],
+    "description": "Route to a controller action, with a choice of HTTP verb"
+  },
+  "Route with a closure": {
+    "prefix": "lv:route-closure",
+    "body": [
+      "Route::get('${1:/}', function () {",
+      "\t${2:return view('welcome');}",
+      "});"
+    ],
+    "description": "GET route that returns a closure result"
+  },
+  "Route with a model parameter": {
+    "prefix": "lv:route-param",
+    "body": [
+      "Route::get('/${1:posts}/{${2:post}\\}', function (${3:\\App\\Models\\Post} \\$$2) {",
+      "\treturn \\$$2;",
+      "});"
+    ],
+    "description": "GET route with implicit route model binding"
+  },
+  "Route to an invokable controller": {
+    "prefix": "lv:route-invokable",
+    "body": [
+      "Route::${1|get,post,put,patch,delete|}('${2:/server}', ${3:ProvisionServer}::class);"
+    ],
+    "description": "Route to a single action controller"
+  },
+  "Route::view()": {
+    "prefix": "lv:route-view",
+    "body": [
+      "Route::view('${1:/welcome}', '${2:welcome}');"
+    ],
+    "description": "Route that only returns a view"
+  },
+  "Route::redirect()": {
+    "prefix": "lv:route-redirect",
+    "body": [
+      "Route::redirect('${1:/here}', '${2:/there}');"
+    ],
+    "description": "Route that redirects to another URI"
+  },
+  "Route::resource()": {
+    "prefix": "lv:route-resource",
+    "body": [
+      "Route::resource('${1:posts}', ${2:PostController}::class)${3:->only(['index', 'show'])};"
+    ],
+    "description": "Resource routes for a controller"
+  },
+  "Route::apiResource()": {
+    "prefix": "lv:route-api-resource",
+    "body": [
+      "Route::apiResource('${1:posts}', ${2:PostController}::class);"
+    ],
+    "description": "API resource routes without create and edit"
+  },
+  "Route group with middleware": {
+    "prefix": "lv:route-middleware",
+    "body": [
+      "Route::middleware([${1:'auth'}])->group(function () {",
+      "\t$0",
+      "});"
+    ],
+    "description": "Group routes behind middleware"
+  },
+  "Route group with prefix and name": {
+    "prefix": "lv:route-prefix",
+    "body": [
+      "Route::prefix('${1:admin}')->name('${2:admin.}')->group(function () {",
+      "\t$0",
+      "});"
+    ],
+    "description": "Group routes under a URI prefix and name prefix"
+  },
+  "Route::controller() group": {
+    "prefix": "lv:route-controller",
+    "body": [
+      "Route::controller(${1:OrderController}::class)->group(function () {",
+      "\tRoute::get('${2:/orders}', '${3:index}');",
+      "\tRoute::post('${4:/orders}', '${5:store}');",
+      "});"
+    ],
+    "description": "Group routes that share a controller"
+  },
+  "Route::fallback()": {
+    "prefix": "lv:route-fallback",
+    "body": [
+      "Route::fallback(function () {",
+      "\t${1:abort(404);}",
+      "});"
+    ],
+    "description": "Route that runs when no other route matches"
+  }
+}
