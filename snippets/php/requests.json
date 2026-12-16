@@ -1,0 +1,154 @@
+{
+  "Form request": {
+    "prefix": "lv:request",
+    "body": [
+      "<?php",
+      "",
+      "namespace ${1:App\\Http\\Requests};",
+      "",
+      "use Illuminate\\Contracts\\Validation\\ValidationRule;",
+      "use Illuminate\\Foundation\\Http\\FormRequest;",
+      "",
+      "class ${2:$TM_FILENAME_BASE} extends FormRequest",
+      "{",
+      "\t/**",
+      "\t * Determine if the user is authorized to make this request.",
+      "\t */",
+      "\tpublic function authorize(): bool",
+      "\t{",
+      "\t\treturn ${3:true};",
+      "\t}",
+      "",
+      "\t/**",
+      "\t * Get the validation rules that apply to the request.",
+      "\t *",
+      "\t * @return array<string, ValidationRule|array<mixed>|string>",
+      "\t */",
+      "\tpublic function rules(): array",
+      "\t{",
+      "\t\treturn [",
+      "\t\t\t'${4:title}' => [${5:'required', 'string', 'max:255'}],$0",
+      "\t\t];",
+      "\t}",
+      "}"
+    ],
+    "description": "Form request class with authorize() and rules()",
+    "isFileTemplate": true
+  },
+  "Form request messages()": {
+    "prefix": "lv:request-messages",
+    "body": [
+      "/**",
+      " * Get the error messages for the defined validation rules.",
+      " *",
+      " * @return array<string, string>",
+      " */",
+      "public function messages(): array",
+      "{",
+      "\treturn [",
+      "\t\t'${1:title}.${2:required}' => '${3:A title is required}',$0",
+      "\t];",
+      "}"
+    ],
+    "description": "Custom validation messages for a form request"
+  },
+  "Form request attributes()": {
+    "prefix": "lv:request-attributes",
+    "body": [
+      "/**",
+      " * Get custom attributes for validator errors.",
+      " *",
+      " * @return array<string, string>",
+      " */",
+      "public function attributes(): array",
+      "{",
+      "\treturn [",
+      "\t\t'${1:email}' => '${2:email address}',$0",
+      "\t];",
+      "}"
+    ],
+    "description": "Custom attribute names for validation messages"
+  },
+  "Form request prepareForValidation()": {
+    "prefix": "lv:request-prepare",
+    "body": [
+      "/**",
+      " * Prepare the data for validation.",
+      " */",
+      "protected function prepareForValidation(): void",
+      "{",
+      "\t\\$this->merge([",
+      "\t\t'${1:slug}' => ${2:\\Illuminate\\Support\\Str::slug(\\$this->title)},",
+      "\t]);",
+      "}"
+    ],
+    "description": "Normalise input before the rules run"
+  },
+  "Form request after()": {
+    "prefix": "lv:request-after",
+    "body": [
+      "/**",
+      " * Get the \"after\" validation callables for the request.",
+      " */",
+      "public function after(): array",
+      "{",
+      "\treturn [",
+      "\t\tfunction (\\Illuminate\\Validation\\Validator \\$validator) {",
+      "\t\t\t${1:if (\\$this->somethingElseIsInvalid()) {",
+      "\t\t\t\t\\$validator->errors()->add('field', 'Something is wrong with this field.');",
+      "\t\t\t\\}}",
+      "\t\t},",
+      "\t];",
+      "}"
+    ],
+    "description": "Extra validation callables that run after the rules"
+  },
+  "$request->validate()": {
+    "prefix": "lv:validate",
+    "body": [
+      "\\$validated = \\$request->validate([",
+      "\t'${1:title}' => '${2:required|string|max:255}',$0",
+      "]);"
+    ],
+    "description": "Validate the request inline and get the validated data"
+  },
+  "Validator::make()": {
+    "prefix": "lv:validator",
+    "body": [
+      "\\$validator = \\Illuminate\\Support\\Facades\\Validator::make(\\$request->all(), [",
+      "\t'${1:title}' => '${2:required|string|max:255}',$0",
+      "]);",
+      "",
+      "if (\\$validator->fails()) {",
+      "\treturn back()->withErrors(\\$validator)->withInput();",
+      "}"
+    ],
+    "description": "Manual validator with a failure check"
+  },
+  "Validation rule class": {
+    "prefix": "lv:rule",
+    "body": [
+      "<?php",
+      "",
+      "namespace ${1:App\\Rules};",
+      "",
+      "use Closure;",
+      "use Illuminate\\Contracts\\Validation\\ValidationRule;",
+      "",
+      "class ${2:$TM_FILENAME_BASE} implements ValidationRule",
+      "{",
+      "\t/**",
+      "\t * Run the validation rule.",
+      "\t */",
+      "\tpublic function validate(string \\$attribute, mixed \\$value, Closure \\$fail): void",
+      "\t{",
+      "\t\tif (${3:strtoupper(\\$value) !== \\$value}) {",
+      "\t\t\t\\$fail('${4:The :attribute must be uppercase.}');",
+      "\t\t}",
+      "\t}",
+      "}"
+    ],
+    "description": "Custom rule implementing ValidationRule",
+    "isFileTemplate": true
+  }
+}
