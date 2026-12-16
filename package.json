@@ -101,6 +101,10 @@
       {
         "language": "blade",
         "path": "./snippets/blade/components.json"
+      },
+      {
+        "language": "blade",
+        "path": "./snippets/blade/output.json"
       }
     ]
   }

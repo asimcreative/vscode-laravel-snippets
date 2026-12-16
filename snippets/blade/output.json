@@ -1,0 +1,110 @@
+{
+  "{{ }}": {
+    "prefix": "bl:echo",
+    "body": [
+      "{{ ${1:\\$value} }}"
+    ],
+    "description": "Escaped echo of a value"
+  },
+  "{!! !!}": {
+    "prefix": "bl:raw",
+    "body": [
+      "{!! ${1:\\$html} !!}"
+    ],
+    "description": "Unescaped echo, only for trusted HTML"
+  },
+  "{{-- --}}": {
+    "prefix": "bl:comment",
+    "body": [
+      "{{-- $0 --}}"
+    ],
+    "description": "Blade comment, not rendered to HTML"
+  },
+  "route()": {
+    "prefix": "bl:route",
+    "body": [
+      "{{ route('${1:posts.show}'${2:, \\$${3:post}}) }}"
+    ],
+    "description": "URL to a named route"
+  },
+  "asset()": {
+    "prefix": "bl:asset",
+    "body": [
+      "{{ asset('${1:images/logo.png}') }}"
+    ],
+    "description": "URL to a file in public/"
+  },
+  "__()": {
+    "prefix": "bl:trans",
+    "body": [
+      "{{ __('${1:Welcome}') }}"
+    ],
+    "description": "Translate a string"
+  },
+  "Js::from()": {
+    "prefix": "bl:js",
+    "body": [
+      "{{ Js::from(\\$${1:data}) }}"
+    ],
+    "description": "Pass PHP data to JavaScript safely"
+  },
+  "@json": {
+    "prefix": "bl:json",
+    "body": [
+      "@json(\\$${1:data})"
+    ],
+    "description": "Encode a value as JSON"
+  },
+  "@php": {
+    "prefix": "bl:php",
+    "body": [
+      "@php",
+      "\t$0",
+      "@endphp"
+    ],
+    "description": "Raw PHP block inside a template"
+  },
+  "@use": {
+    "prefix": "bl:use",
+    "body": [
+      "@use('${1:App\\Models\\Flight}')"
+    ],
+    "description": "Import a class into the template"
+  },
+  "@verbatim": {
+    "prefix": "bl:verbatim",
+    "body": [
+      "@verbatim",
+      "\t$0",
+      "@endverbatim"
+    ],
+    "description": "Output a block without Blade parsing, for JavaScript templates"
+  },
+  "@session": {
+    "prefix": "bl:session",
+    "body": [
+      "@session('${1:status}')",
+      "\t<div class=\"${2:alert alert-success}\">{{ \\$value }}</div>",
+      "@endsession"
+    ],
+    "description": "Render when a session key exists, with its $value"
+  },
+  "@env": {
+    "prefix": "bl:env",
+    "body": [
+      "@env('${1:local}')",
+      "\t$0",
+      "@endenv"
+    ],
+    "description": "Render only in the given environment"
+  },
+  "@production": {
+    "prefix": "bl:production",
+    "body": [
+      "@production",
+      "\t$0",
+      "@endproduction"
+    ],
+    "description": "Render only in production"
+  }
+}
