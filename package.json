@@ -65,6 +65,10 @@
       {
         "language": "php",
         "path": "./snippets/php/notifications-mail.json"
+      },
+      {
+        "language": "php",
+        "path": "./snippets/php/http.json"
       }
     ]
   }
