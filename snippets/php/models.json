@@ -1,0 +1,320 @@
+{
+  "Eloquent model": {
+    "prefix": "lv:model",
+    "body": [
+      "<?php",
+      "",
+      "namespace ${1:App\\Models};",
+      "",
+      "use Illuminate\\Database\\Eloquent\\Factories\\HasFactory;",
+      "use Illuminate\\Database\\Eloquent\\Model;",
+      "",
+      "class ${2:$TM_FILENAME_BASE} extends Model",
+      "{",
+      "\tuse HasFactory;",
+      "",
+      "\t/**",
+      "\t * The attributes that are mass assignable.",
+      "\t *",
+      "\t * @var list<string>",
+      "\t */",
+      "\tprotected \\$fillable = [",
+      "\t\t'${3:title}',",
+      "\t];",
+      "",
+      "\t/**",
+      "\t * Get the attributes that should be cast.",
+      "\t *",
+      "\t * @return array<string, string>",
+      "\t */",
+      "\tprotected function casts(): array",
+      "\t{",
+      "\t\treturn [",
+      "\t\t\t'${4:published_at}' => '${5:datetime}',",
+      "\t\t];",
+      "\t}$0",
+      "}"
+    ],
+    "description": "Model with HasFactory, $fillable and a casts() method",
+    "isFileTemplate": true
+  },
+  "Eloquent model (Laravel 13 attributes)": {
+    "prefix": "lv:model-attributes",
+    "body": [
+      "<?php",
+      "",
+      "namespace ${1:App\\Models};",
+      "",
+      "use Illuminate\\Database\\Eloquent\\Attributes\\Fillable;",
+      "use Illuminate\\Database\\Eloquent\\Attributes\\Hidden;",
+      "use Illuminate\\Database\\Eloquent\\Attributes\\Table;",
+      "use Illuminate\\Database\\Eloquent\\Factories\\HasFactory;",
+      "use Illuminate\\Database\\Eloquent\\Model;",
+      "",
+      "#[Table('${3:posts}')]",
+      "#[Fillable([${4:'title', 'body'}])]",
+      "#[Hidden([${5:'secret'}])]",
+      "class ${2:$TM_FILENAME_BASE} extends Model",
+      "{",
+      "\tuse HasFactory;",
+      "",
+      "\t/**",
+      "\t * Get the attributes that should be cast.",
+      "\t *",
+      "\t * @return array<string, string>",
+      "\t */",
+      "\tprotected function casts(): array",
+      "\t{",
+      "\t\treturn [",
+      "\t\t\t'${6:published_at}' => '${7:datetime}',",
+      "\t\t];",
+      "\t}$0",
+      "}"
+    ],
+    "description": "Model configured with #[Table], #[Fillable] and #[Hidden] (Laravel 13+)",
+    "isFileTemplate": true
+  },
+  "casts() method": {
+    "prefix": "lv:casts",
+    "body": [
+      "/**",
+      " * Get the attributes that should be cast.",
+      " *",
+      " * @return array<string, string>",
+      " */",
+      "protected function casts(): array",
+      "{",
+      "\treturn [",
+      "\t\t'${1:published_at}' => '${2|datetime,date,immutable_datetime,boolean,integer,float,decimal:2,array,collection,object,encrypted,hashed|}',$0",
+      "\t];",
+      "}"
+    ],
+    "description": "Attribute casts defined in a casts() method"
+  },
+  "$fillable": {
+    "prefix": "lv:fillable",
+    "body": [
+      "/**",
+      " * The attributes that are mass assignable.",
+      " *",
+      " * @var list<string>",
+      " */",
+      "protected \\$fillable = [",
+      "\t${1:'title'},$0",
+      "];"
+    ],
+    "description": "Mass assignable attributes"
+  },
+  "$hidden": {
+    "prefix": "lv:hidden",
+    "body": [
+      "/**",
+      " * The attributes that should be hidden for serialization.",
+      " *",
+      " * @var list<string>",
+      " */",
+      "protected \\$hidden = [",
+      "\t${1:'password'},$0",
+      "];"
+    ],
+    "description": "Attributes hidden from arrays and JSON"
+  },
+  "Accessor": {
+    "prefix": "lv:accessor",
+    "body": [
+      "/**",
+      " * ${3:Get the user's first name.}",
+      " */",
+      "protected function ${1:firstName}(): \\Illuminate\\Database\\Eloquent\\Casts\\Attribute",
+      "{",
+      "\treturn \\Illuminate\\Database\\Eloquent\\Casts\\Attribute::make(",
+      "\t\tget: fn (${2:string} \\$value) => ${4:ucfirst(\\$value)},",
+      "\t);",
+      "}"
+    ],
+    "description": "Accessor using the Attribute class"
+  },
+  "Mutator": {
+    "prefix": "lv:mutator",
+    "body": [
+      "/**",
+      " * ${3:Set the user's first name.}",
+      " */",
+      "protected function ${1:firstName}(): \\Illuminate\\Database\\Eloquent\\Casts\\Attribute",
+      "{",
+      "\treturn \\Illuminate\\Database\\Eloquent\\Casts\\Attribute::make(",
+      "\t\tset: fn (${2:string} \\$value) => ${4:strtolower(\\$value)},",
+      "\t);",
+      "}"
+    ],
+    "description": "Mutator using the Attribute class"
+  },
+  "Accessor and mutator": {
+    "prefix": "lv:accessor-mutator",
+    "body": [
+      "/**",
+      " * ${2:Interact with the user's first name.}",
+      " */",
+      "protected function ${1:firstName}(): \\Illuminate\\Database\\Eloquent\\Casts\\Attribute",
+      "{",
+      "\treturn \\Illuminate\\Database\\Eloquent\\Casts\\Attribute::make(",
+      "\t\tget: fn (string \\$value) => ${3:ucfirst(\\$value)},",
+      "\t\tset: fn (string \\$value) => ${4:strtolower(\\$value)},",
+      "\t);",
+      "}"
+    ],
+    "description": "Attribute with both get and set"
+  },
+  "Local scope (#[Scope])": {
+    "prefix": "lv:scope",
+    "body": [
+      "/**",
+      " * Scope a query to ${2:only include popular posts}.",
+      " */",
+      "#[\\Illuminate\\Database\\Eloquent\\Attributes\\Scope]",
+      "protected function ${1:popular}(\\Illuminate\\Database\\Eloquent\\Builder \\$query): void",
+      "{",
+      "\t\\$query->${3:where('votes', '>', 100)};",
+      "}"
+    ],
+    "description": "Local query scope using the #[Scope] attribute"
+  },
+  "Local scope (scope prefix)": {
+    "prefix": "lv:scope-prefixed",
+    "body": [
+      "/**",
+      " * Scope a query to ${2:only include popular posts}.",
+      " */",
+      "public function scope${1:Popular}(\\Illuminate\\Database\\Eloquent\\Builder \\$query): void",
+      "{",
+      "\t\\$query->${3:where('votes', '>', 100)};",
+      "}"
+    ],
+    "description": "Local query scope using the scopeName method convention"
+  },
+  "booted() model events": {
+    "prefix": "lv:booted",
+    "body": [
+      "/**",
+      " * The \"booted\" method of the model.",
+      " */",
+      "protected static function booted(): void",
+      "{",
+      "\tstatic::${1|creating,created,updating,updated,saving,saved,deleting,deleted|}(function (self \\$${2:model}) {",
+      "\t\t$0",
+      "\t});",
+      "}"
+    ],
+    "description": "Register model event closures in booted()"
+  },
+  "hasOne relationship": {
+    "prefix": "lv:has-one",
+    "body": [
+      "public function ${1:phone}(): \\Illuminate\\Database\\Eloquent\\Relations\\HasOne",
+      "{",
+      "\treturn \\$this->hasOne(${2:Phone}::class);",
+      "}"
+    ],
+    "description": "One to one relationship"
+  },
+  "hasMany relationship": {
+    "prefix": "lv:has-many",
+    "body": [
+      "public function ${1:comments}(): \\Illuminate\\Database\\Eloquent\\Relations\\HasMany",
+      "{",
+      "\treturn \\$this->hasMany(${2:Comment}::class);",
+      "}"
+    ],
+    "description": "One to many relationship"
+  },
+  "belongsTo relationship": {
+    "prefix": "lv:belongs-to",
+    "body": [
+      "public function ${1:user}(): \\Illuminate\\Database\\Eloquent\\Relations\\BelongsTo",
+      "{",
+      "\treturn \\$this->belongsTo(${2:User}::class);",
+      "}"
+    ],
+    "description": "Inverse of a one to one or one to many relationship"
+  },
+  "belongsToMany relationship": {
+    "prefix": "lv:belongs-to-many",
+    "body": [
+      "public function ${1:roles}(): \\Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany",
+      "{",
+      "\treturn \\$this->belongsToMany(${2:Role}::class)${3:->withTimestamps()};",
+      "}"
+    ],
+    "description": "Many to many relationship through a pivot table"
+  },
+  "hasOneThrough relationship": {
+    "prefix": "lv:has-one-through",
+    "body": [
+      "public function ${1:carOwner}(): \\Illuminate\\Database\\Eloquent\\Relations\\HasOneThrough",
+      "{",
+      "\treturn \\$this->hasOneThrough(${2:Owner}::class, ${3:Car}::class);",
+      "}"
+    ],
+    "description": "Has one through an intermediate model"
+  },
+  "hasManyThrough relationship": {
+    "prefix": "lv:has-many-through",
+    "body": [
+      "public function ${1:deployments}(): \\Illuminate\\Database\\Eloquent\\Relations\\HasManyThrough",
+      "{",
+      "\treturn \\$this->hasManyThrough(${2:Deployment}::class, ${3:Environment}::class);",
+      "}"
+    ],
+    "description": "Has many through an intermediate model"
+  },
+  "morphTo relationship": {
+    "prefix": "lv:morph-to",
+    "body": [
+      "public function ${1:commentable}(): \\Illuminate\\Database\\Eloquent\\Relations\\MorphTo",
+      "{",
+      "\treturn \\$this->morphTo();",
+      "}"
+    ],
+    "description": "Parent of a polymorphic relationship"
+  },
+  "morphOne relationship": {
+    "prefix": "lv:morph-one",
+    "body": [
+      "public function ${1:image}(): \\Illuminate\\Database\\Eloquent\\Relations\\MorphOne",
+      "{",
+      "\treturn \\$this->morphOne(${2:Image}::class, '${3:imageable}');",
+      "}"
+    ],
+    "description": "One to one polymorphic relationship"
+  },
+  "morphMany relationship": {
+    "prefix": "lv:morph-many",
+    "body": [
+      "public function ${1:comments}(): \\Illuminate\\Database\\Eloquent\\Relations\\MorphMany",
+      "{",
+      "\treturn \\$this->morphMany(${2:Comment}::class, '${3:commentable}');",
+      "}"
+    ],
+    "description": "One to many polymorphic relationship"
+  },
+  "morphToMany relationship": {
+    "prefix": "lv:morph-to-many",
+    "body": [
+      "public function ${1:tags}(): \\Illuminate\\Database\\Eloquent\\Relations\\MorphToMany",
+      "{",
+      "\treturn \\$this->morphToMany(${2:Tag}::class, '${3:taggable}');",
+      "}"
+    ],
+    "description": "Many to many polymorphic relationship"
+  },
+  "morphedByMany relationship": {
+    "prefix": "lv:morphed-by-many",
+    "body": [
+      "public function ${1:posts}(): \\Illuminate\\Database\\Eloquent\\Relations\\MorphToMany",
+      "{",
+      "\treturn \\$this->morphedByMany(${2:Post}::class, '${3:taggable}');",
+      "}"
+    ],
+    "description": "Inverse of a many to many polymorphic relationship"
+  }
+}
