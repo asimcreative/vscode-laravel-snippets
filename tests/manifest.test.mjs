@@ -43,3 +43,14 @@ test('files are contributed for the language their folder names', () => {
     assert.deepEqual(file.languages, [folder], `${file.path} should be contributed for "${folder}" only`);
   }
 });
+
+test('README install steps name the VSIX that vsce builds for this version', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const readme = await readFile(join(ROOT, 'README.md'), 'utf8');
+  const vsix = `${manifest.name}-${manifest.version}.vsix`;
+  const named = [...readme.matchAll(/[\w.-]+\.vsix\b/g)].map((m) => m[0]);
+  assert.ok(named.length > 0, 'README names no .vsix file');
+  for (const name of named) assert.equal(name, vsix, `README mentions ${name}, but vsce builds ${vsix}`);
+  // Not published to a registry, so the README must not tell people to install it from one.
+  assert.doesNotMatch(readme, /ext install|marketplace\.visualstudio\.com\/items\?itemName=asimcreative/i);
+});

@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file.
 
+## 1.0.1 - 2026-12-16
+
+### Fixed
+
+- README install steps: the extension is not on the VS Code Marketplace or Open VSX, so the README now says so and lists the three ways that work: download the `.vsix` attached to the GitHub release, build it with `npx @vscode/vsce package`, or copy the snippet JSON into your own user snippets.
+
+### Changed
+
+- The packaged `.vsix` is now attached to the GitHub release, so it can be installed without building.
+
 ## 1.0.0 - 2026-12-16
 
 First release.
