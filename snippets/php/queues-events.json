@@ -1,0 +1,134 @@
+{
+  "Queued job": {
+    "prefix": "lv:job",
+    "body": [
+      "<?php",
+      "",
+      "namespace ${1:App\\Jobs};",
+      "",
+      "use Illuminate\\Contracts\\Queue\\ShouldQueue;",
+      "use Illuminate\\Foundation\\Queue\\Queueable;",
+      "",
+      "class ${2:$TM_FILENAME_BASE} implements ShouldQueue",
+      "{",
+      "\tuse Queueable;",
+      "",
+      "\t/**",
+      "\t * The number of times the job may be attempted.",
+      "\t *",
+      "\t * @var int",
+      "\t */",
+      "\tpublic \\$tries = ${3:3};",
+      "",
+      "\t/**",
+      "\t * Create a new job instance.",
+      "\t */",
+      "\tpublic function __construct(${4})",
+      "\t{",
+      "\t\t//",
+      "\t}",
+      "",
+      "\t/**",
+      "\t * Execute the job.",
+      "\t */",
+      "\tpublic function handle(): void",
+      "\t{",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Job class implementing ShouldQueue with the Queueable trait",
+    "isFileTemplate": true
+  },
+  "Dispatch a job": {
+    "prefix": "lv:dispatch",
+    "body": [
+      "${1:ProcessPodcast}::dispatch(${2:\\$podcast})${3:->onQueue('${4:default}')};"
+    ],
+    "description": "Dispatch a job, optionally onto a named queue"
+  },
+  "Event": {
+    "prefix": "lv:event",
+    "body": [
+      "<?php",
+      "",
+      "namespace ${1:App\\Events};",
+      "",
+      "use Illuminate\\Broadcasting\\InteractsWithSockets;",
+      "use Illuminate\\Foundation\\Events\\Dispatchable;",
+      "use Illuminate\\Queue\\SerializesModels;",
+      "",
+      "class ${2:$TM_FILENAME_BASE}",
+      "{",
+      "\tuse Dispatchable, InteractsWithSockets, SerializesModels;",
+      "",
+      "\t/**",
+      "\t * Create a new event instance.",
+      "\t */",
+      "\tpublic function __construct(${3})",
+      "\t{",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Event class with Dispatchable and SerializesModels",
+    "isFileTemplate": true
+  },
+  "Event listener": {
+    "prefix": "lv:listener",
+    "body": [
+      "<?php",
+      "",
+      "namespace ${1:App\\Listeners};",
+      "",
+      "use App\\Events\\\\${2:OrderShipped};",
+      "",
+      "class ${3:$TM_FILENAME_BASE}",
+      "{",
+      "\t/**",
+      "\t * Handle the event.",
+      "\t */",
+      "\tpublic function handle($2 \\$event): void",
+      "\t{",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Listener with a typed handle() method",
+    "isFileTemplate": true
+  },
+  "Queued event listener": {
+    "prefix": "lv:listener-queued",
+    "body": [
+      "<?php",
+      "",
+      "namespace ${1:App\\Listeners};",
+      "",
+      "use App\\Events\\\\${2:OrderShipped};",
+      "use Illuminate\\Contracts\\Queue\\ShouldQueue;",
+      "use Illuminate\\Queue\\InteractsWithQueue;",
+      "",
+      "class ${3:$TM_FILENAME_BASE} implements ShouldQueue",
+      "{",
+      "\tuse InteractsWithQueue;",
+      "",
+      "\t/**",
+      "\t * Handle the event.",
+      "\t */",
+      "\tpublic function handle($2 \\$event): void",
+      "\t{",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Listener that implements ShouldQueue",
+    "isFileTemplate": true
+  },
+  "Dispatch an event": {
+    "prefix": "lv:event-dispatch",
+    "body": [
+      "${1:OrderShipped}::dispatch(${2:\\$order});"
+    ],
+    "description": "Dispatch an event class"
+  }
+}

@@ -57,6 +57,10 @@
       {
         "language": "php",
         "path": "./snippets/php/authorization.json"
+      },
+      {
+        "language": "php",
+        "path": "./snippets/php/queues-events.json"
       }
     ]
   }
