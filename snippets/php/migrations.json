@@ -1,0 +1,163 @@
+{
+  "Migration: create table": {
+    "prefix": "lv:migration-create",
+    "body": [
+      "<?php",
+      "",
+      "use Illuminate\\Database\\Migrations\\Migration;",
+      "use Illuminate\\Database\\Schema\\Blueprint;",
+      "use Illuminate\\Support\\Facades\\Schema;",
+      "",
+      "return new class extends Migration",
+      "{",
+      "\t/**",
+      "\t * Run the migrations.",
+      "\t */",
+      "\tpublic function up(): void",
+      "\t{",
+      "\t\tSchema::create('${1:posts}', function (Blueprint \\$table) {",
+      "\t\t\t\\$table->id();",
+      "\t\t\t$0",
+      "\t\t\t\\$table->timestamps();",
+      "\t\t});",
+      "\t}",
+      "",
+      "\t/**",
+      "\t * Reverse the migrations.",
+      "\t */",
+      "\tpublic function down(): void",
+      "\t{",
+      "\t\tSchema::dropIfExists('$1');",
+      "\t}",
+      "};"
+    ],
+    "description": "Anonymous migration that creates a table",
+    "isFileTemplate": true
+  },
+  "Migration: update table": {
+    "prefix": "lv:migration-table",
+    "body": [
+      "<?php",
+      "",
+      "use Illuminate\\Database\\Migrations\\Migration;",
+      "use Illuminate\\Database\\Schema\\Blueprint;",
+      "use Illuminate\\Support\\Facades\\Schema;",
+      "",
+      "return new class extends Migration",
+      "{",
+      "\t/**",
+      "\t * Run the migrations.",
+      "\t */",
+      "\tpublic function up(): void",
+      "\t{",
+      "\t\tSchema::table('${1:users}', function (Blueprint \\$table) {",
+      "\t\t\t\\$table->${2:string}('${3:column}')${4:->nullable()};$0",
+      "\t\t});",
+      "\t}",
+      "",
+      "\t/**",
+      "\t * Reverse the migrations.",
+      "\t */",
+      "\tpublic function down(): void",
+      "\t{",
+      "\t\tSchema::table('$1', function (Blueprint \\$table) {",
+      "\t\t\t\\$table->dropColumn('$3');",
+      "\t\t});",
+      "\t}",
+      "};"
+    ],
+    "description": "Anonymous migration that adds a column and drops it on rollback",
+    "isFileTemplate": true
+  },
+  "Column": {
+    "prefix": "lv:column",
+    "body": [
+      "\\$table->${1|string,text,longText,integer,bigInteger,unsignedBigInteger,tinyInteger,boolean,date,dateTime,timestamp,time,json,uuid,ulid,float,double|}('${2:name}')$0;"
+    ],
+    "description": "Column definition with a choice of common types"
+  },
+  "foreignId()->constrained()": {
+    "prefix": "lv:col-foreign-id",
+    "body": [
+      "\\$table->foreignId('${1:user_id}')->constrained()${2:->cascadeOnDelete()};"
+    ],
+    "description": "Foreign key column that references another table"
+  },
+  "foreignIdFor()": {
+    "prefix": "lv:col-foreign-id-for",
+    "body": [
+      "\\$table->foreignIdFor(${1:\\App\\Models\\User}::class)->constrained()${2:->cascadeOnDelete()};"
+    ],
+    "description": "Foreign key column for a model class"
+  },
+  "string() column": {
+    "prefix": "lv:col-string",
+    "body": [
+      "\\$table->string('${1:name}')${2:->nullable()}$0;"
+    ],
+    "description": "String column with optional modifiers"
+  },
+  "decimal() column": {
+    "prefix": "lv:col-decimal",
+    "body": [
+      "\\$table->decimal('${1:amount}', ${2:10}, ${3:2})$0;"
+    ],
+    "description": "Decimal column with precision and scale"
+  },
+  "boolean() column": {
+    "prefix": "lv:col-boolean",
+    "body": [
+      "\\$table->boolean('${1:is_active}')->default(${2:false});"
+    ],
+    "description": "Boolean column with a default"
+  },
+  "enum() column": {
+    "prefix": "lv:col-enum",
+    "body": [
+      "\\$table->enum('${1:status}', [${2:'draft', 'published'}])${3:->default('draft')};"
+    ],
+    "description": "Enum column with allowed values"
+  },
+  "morphs() columns": {
+    "prefix": "lv:col-morphs",
+    "body": [
+      "\\$table->${1|morphs,nullableMorphs,uuidMorphs,ulidMorphs|}('${2:commentable}');"
+    ],
+    "description": "Columns for a polymorphic relationship"
+  },
+  "softDeletes() column": {
+    "prefix": "lv:col-soft-deletes",
+    "body": [
+      "\\$table->softDeletes();"
+    ],
+    "description": "deleted_at column for soft deletes"
+  },
+  "Index": {
+    "prefix": "lv:col-index",
+    "body": [
+      "\\$table->${1|index,unique|}([${2:'email'}]);"
+    ],
+    "description": "Index or unique index on one or more columns"
+  },
+  "dropColumn()": {
+    "prefix": "lv:col-drop",
+    "body": [
+      "\\$table->dropColumn(${1:'votes'});"
+    ],
+    "description": "Drop one or more columns"
+  },
+  "renameColumn()": {
+    "prefix": "lv:col-rename",
+    "body": [
+      "\\$table->renameColumn('${1:from}', '${2:to}');"
+    ],
+    "description": "Rename a column"
+  },
+  "dropConstrainedForeignId()": {
+    "prefix": "lv:col-drop-foreign-id",
+    "body": [
+      "\\$table->dropConstrainedForeignId('${1:user_id}');"
+    ],
+    "description": "Drop a foreign key and its column"
+  }
+}

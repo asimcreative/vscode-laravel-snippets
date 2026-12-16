@@ -45,6 +45,10 @@
       {
         "language": "php",
         "path": "./snippets/php/models.json"
+      },
+      {
+        "language": "php",
+        "path": "./snippets/php/migrations.json"
       }
     ]
   }
