@@ -1,0 +1,112 @@
+{
+  "Model factory": {
+    "prefix": "lv:factory",
+    "body": [
+      "<?php",
+      "",
+      "namespace ${1:Database\\Factories};",
+      "",
+      "use App\\Models\\\\${2:Post};",
+      "use Illuminate\\Database\\Eloquent\\Factories\\Factory;",
+      "",
+      "/**",
+      " * @extends Factory<$2>",
+      " */",
+      "class ${3:$TM_FILENAME_BASE} extends Factory",
+      "{",
+      "\t/**",
+      "\t * Define the model's default state.",
+      "\t *",
+      "\t * @return array<string, mixed>",
+      "\t */",
+      "\tpublic function definition(): array",
+      "\t{",
+      "\t\treturn [",
+      "\t\t\t'${4:title}' => fake()->${5:sentence()},$0",
+      "\t\t];",
+      "\t}",
+      "}"
+    ],
+    "description": "Factory class with a definition() using fake()",
+    "isFileTemplate": true
+  },
+  "Factory state": {
+    "prefix": "lv:factory-state",
+    "body": [
+      "/**",
+      " * Indicate that the model is ${1:suspended}.",
+      " */",
+      "public function $1(): static",
+      "{",
+      "\treturn \\$this->state(fn (array \\$attributes) => [",
+      "\t\t'${2:status}' => '${3:suspended}',",
+      "\t]);",
+      "}"
+    ],
+    "description": "Named state method for a factory"
+  },
+  "fake()": {
+    "prefix": "lv:faker",
+    "body": [
+      "'${1:name}' => fake()->${2|name(),firstName(),lastName(),safeEmail(),unique()->safeEmail(),userName(),sentence(),paragraph(),text(),word(),slug(),boolean(),randomNumber(),dateTime(),date(),uuid(),url(),imageUrl(),address(),city(),country(),phoneNumber(),company()|},"
+    ],
+    "description": "Faker value for a factory definition"
+  },
+  "Use a factory": {
+    "prefix": "lv:factory-create",
+    "body": [
+      "${1:\\App\\Models\\User}::factory()->count(${2:10})->create($0);"
+    ],
+    "description": "Create models with a factory"
+  },
+  "Factory with related models": {
+    "prefix": "lv:factory-has",
+    "body": [
+      "${1:\\App\\Models\\User}::factory()",
+      "\t->has(${2:\\App\\Models\\Post}::factory()->count(${3:3}))",
+      "\t->create();"
+    ],
+    "description": "Create a model together with has-many children"
+  },
+  "Seeder": {
+    "prefix": "lv:seeder",
+    "body": [
+      "<?php",
+      "",
+      "namespace ${1:Database\\Seeders};",
+      "",
+      "use Illuminate\\Database\\Seeder;",
+      "",
+      "class ${2:$TM_FILENAME_BASE} extends Seeder",
+      "{",
+      "\t/**",
+      "\t * Run the database seeds.",
+      "\t */",
+      "\tpublic function run(): void",
+      "\t{",
+      "\t\t${3:\\App\\Models\\User}::factory()->count(${4:10})->create();$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Seeder class with run()",
+    "isFileTemplate": true
+  },
+  "$this->call()": {
+    "prefix": "lv:seeder-call",
+    "body": [
+      "\\$this->call([",
+      "\t${1:UserSeeder}::class,$0",
+      "]);"
+    ],
+    "description": "Run other seeders from DatabaseSeeder"
+  },
+  "DB::transaction()": {
+    "prefix": "lv:transaction",
+    "body": [
+      "\\Illuminate\\Support\\Facades\\DB::transaction(function () {",
+      "\t$0",
+      "});"
+    ],
+    "description": "Run queries in a database transaction"
+  }
+}
