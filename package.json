@@ -77,6 +77,10 @@
       {
         "language": "php",
         "path": "./snippets/php/tests.json"
+      },
+      {
+        "language": "php",
+        "path": "./snippets/php/livewire.json"
       }
     ]
   }

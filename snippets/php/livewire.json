@@ -1,0 +1,154 @@
+{
+  "Livewire component": {
+    "prefix": "lw:component",
+    "body": [
+      "<?php",
+      "",
+      "namespace ${1:App\\Livewire};",
+      "",
+      "use Livewire\\Component;",
+      "",
+      "class ${2:$TM_FILENAME_BASE} extends Component",
+      "{",
+      "\tpublic \\$${3:count} = ${4:0};",
+      "",
+      "\tpublic function ${5:increment}()",
+      "\t{",
+      "\t\t${6:\\$this->count++;}",
+      "\t}",
+      "",
+      "\tpublic function render()",
+      "\t{",
+      "\t\treturn view('livewire.${7:counter}');",
+      "\t}",
+      "}"
+    ],
+    "description": "Livewire 3 component class with a property, an action and render()",
+    "isFileTemplate": true
+  },
+  "Livewire form component": {
+    "prefix": "lw:form",
+    "body": [
+      "<?php",
+      "",
+      "namespace ${1:App\\Livewire};",
+      "",
+      "use Livewire\\Attributes\\Validate;",
+      "use Livewire\\Component;",
+      "",
+      "class ${2:$TM_FILENAME_BASE} extends Component",
+      "{",
+      "\t#[Validate('${3:required|min:3}')]",
+      "\tpublic \\$${4:title} = '';",
+      "",
+      "\tpublic function save()",
+      "\t{",
+      "\t\t\\$this->validate();",
+      "",
+      "\t\t$0",
+      "",
+      "\t\treturn \\$this->redirect('${5:/posts}', navigate: true);",
+      "\t}",
+      "",
+      "\tpublic function render()",
+      "\t{",
+      "\t\treturn view('livewire.${6:create-post}');",
+      "\t}",
+      "}"
+    ],
+    "description": "Livewire 3 component with #[Validate] properties and a save() action",
+    "isFileTemplate": true
+  },
+  "#[Validate] property": {
+    "prefix": "lw:validate",
+    "body": [
+      "#[\\Livewire\\Attributes\\Validate('${1:required|min:3}')]",
+      "public \\$${2:title} = '';"
+    ],
+    "description": "Property validated with the #[Validate] attribute"
+  },
+  "#[Computed] property": {
+    "prefix": "lw:computed",
+    "body": [
+      "#[\\Livewire\\Attributes\\Computed]",
+      "public function ${1:posts}()",
+      "{",
+      "\treturn ${2:\\App\\Models\\Post::latest()->get()};",
+      "}"
+    ],
+    "description": "Cached computed property, read as $this->name in the view"
+  },
+  "#[On] listener": {
+    "prefix": "lw:on",
+    "body": [
+      "#[\\Livewire\\Attributes\\On('${1:post-created}')]",
+      "public function ${2:refreshPosts}(${3})",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Method that runs when an event is dispatched"
+  },
+  "mount()": {
+    "prefix": "lw:mount",
+    "body": [
+      "public function mount(${1})",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Component mount() hook"
+  },
+  "updated hook": {
+    "prefix": "lw:updated",
+    "body": [
+      "public function updated${1:Search}(\\$value)",
+      "{",
+      "\t${2:\\$this->resetPage();}",
+      "}"
+    ],
+    "description": "Hook that runs after a property is updated"
+  },
+  "$this->dispatch()": {
+    "prefix": "lw:dispatch",
+    "body": [
+      "\\$this->dispatch('${1:post-created}'${2:, title: \\$this->title});"
+    ],
+    "description": "Dispatch a browser event from a component"
+  },
+  "$this->redirect()": {
+    "prefix": "lw:redirect",
+    "body": [
+      "return \\$this->redirect('${1:/posts}', navigate: ${2|true,false|});"
+    ],
+    "description": "Redirect from an action, optionally with wire:navigate"
+  },
+  "#[Title] page title": {
+    "prefix": "lw:title",
+    "body": [
+      "#[\\Livewire\\Attributes\\Title('${1:Create Post}')]"
+    ],
+    "description": "Set the page title of a full-page component on render()"
+  },
+  "#[Layout] attribute": {
+    "prefix": "lw:layout",
+    "body": [
+      "#[\\Livewire\\Attributes\\Layout('${1:components.layouts.app}')]"
+    ],
+    "description": "Choose the layout of a full-page component"
+  },
+  "WithPagination trait": {
+    "prefix": "lw:with-pagination",
+    "body": [
+      "use \\Livewire\\WithPagination;"
+    ],
+    "description": "Paginate inside a component"
+  },
+  "WithFileUploads trait": {
+    "prefix": "lw:with-file-uploads",
+    "body": [
+      "use \\Livewire\\WithFileUploads;"
+    ],
+    "description": "Accept file uploads with wire:model"
+  }
+}
