@@ -89,6 +89,10 @@
       {
         "language": "blade",
         "path": "./snippets/blade/auth.json"
+      },
+      {
+        "language": "blade",
+        "path": "./snippets/blade/forms.json"
       }
     ]
   }

@@ -1,0 +1,90 @@
+{
+  "Form with @csrf": {
+    "prefix": "bl:form",
+    "body": [
+      "<form method=\"POST\" action=\"{{ route('${1:posts.store}') }}\">",
+      "\t@csrf",
+      "\t${2:@method('${3|PUT,PATCH,DELETE|}')}",
+      "",
+      "\t$0",
+      "</form>"
+    ],
+    "description": "POST form with CSRF token and optional method spoofing"
+  },
+  "@csrf": {
+    "prefix": "bl:csrf",
+    "body": [
+      "@csrf"
+    ],
+    "description": "Hidden CSRF token field"
+  },
+  "@method": {
+    "prefix": "bl:method",
+    "body": [
+      "@method('${1|PUT,PATCH,DELETE|}')"
+    ],
+    "description": "Spoof a PUT, PATCH or DELETE form method"
+  },
+  "@error": {
+    "prefix": "bl:error",
+    "body": [
+      "@error('${1:title}')",
+      "\t<div class=\"${2:text-red-600}\">{{ \\$message }}</div>",
+      "@enderror"
+    ],
+    "description": "Show the validation message for a field"
+  },
+  "Input with old() and @error": {
+    "prefix": "bl:input",
+    "body": [
+      "<label for=\"${1:title}\">${2:Title}</label>",
+      "<input id=\"$1\" name=\"$1\" type=\"${3:text}\" value=\"{{ old('$1'${4:, \\$${5:post}->$1}) }}\" @class(['${6:is-invalid}' => \\$errors->has('$1')])>",
+      "@error('$1')",
+      "\t<div class=\"${7:invalid-feedback}\">{{ \\$message }}</div>",
+      "@enderror"
+    ],
+    "description": "Text input that keeps old input and shows its error"
+  },
+  "old()": {
+    "prefix": "bl:old",
+    "body": [
+      "{{ old('${1:title}'${2:, \\$${3:post}->$1}) }}"
+    ],
+    "description": "Previously submitted input value"
+  },
+  "@checked": {
+    "prefix": "bl:checked",
+    "body": [
+      "@checked(old('${1:active}', \\$${2:user}->$1))"
+    ],
+    "description": "Add checked when the condition is true"
+  },
+  "@selected": {
+    "prefix": "bl:selected",
+    "body": [
+      "@selected(old('${1:version}') == \\$${2:version})"
+    ],
+    "description": "Add selected when the condition is true"
+  },
+  "@disabled": {
+    "prefix": "bl:disabled",
+    "body": [
+      "@disabled(${1:\\$errors->isNotEmpty()})"
+    ],
+    "description": "Add disabled when the condition is true"
+  },
+  "@readonly": {
+    "prefix": "bl:readonly",
+    "body": [
+      "@readonly(${1:\\$user->isNotAdmin()})"
+    ],
+    "description": "Add readonly when the condition is true"
+  },
+  "@required": {
+    "prefix": "bl:required",
+    "body": [
+      "@required(${1:\\$user->isAdmin()})"
+    ],
+    "description": "Add required when the condition is true"
+  }
+}
