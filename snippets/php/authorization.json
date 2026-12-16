@@ -1,0 +1,112 @@
+{
+  "Policy": {
+    "prefix": "lv:policy",
+    "body": [
+      "<?php",
+      "",
+      "namespace ${1:App\\Policies};",
+      "",
+      "use App\\Models\\\\${2:Post};",
+      "use App\\Models\\User;",
+      "",
+      "class ${3:$TM_FILENAME_BASE}",
+      "{",
+      "\t/**",
+      "\t * Determine whether the user can view any models.",
+      "\t */",
+      "\tpublic function viewAny(User \\$user): bool",
+      "\t{",
+      "\t\treturn ${4:true};",
+      "\t}",
+      "",
+      "\t/**",
+      "\t * Determine whether the user can view the model.",
+      "\t */",
+      "\tpublic function view(User \\$user, $2 \\$${5:post}): bool",
+      "\t{",
+      "\t\treturn ${6:true};",
+      "\t}",
+      "",
+      "\t/**",
+      "\t * Determine whether the user can create models.",
+      "\t */",
+      "\tpublic function create(User \\$user): bool",
+      "\t{",
+      "\t\treturn ${7:true};",
+      "\t}",
+      "",
+      "\t/**",
+      "\t * Determine whether the user can update the model.",
+      "\t */",
+      "\tpublic function update(User \\$user, $2 \\$$5): bool",
+      "\t{",
+      "\t\treturn \\$user->id === \\$$5->${8:user_id};",
+      "\t}",
+      "",
+      "\t/**",
+      "\t * Determine whether the user can delete the model.",
+      "\t */",
+      "\tpublic function delete(User \\$user, $2 \\$$5): bool",
+      "\t{",
+      "\t\treturn \\$user->id === \\$$5->$8;",
+      "\t}",
+      "",
+      "\t/**",
+      "\t * Determine whether the user can restore the model.",
+      "\t */",
+      "\tpublic function restore(User \\$user, $2 \\$$5): bool",
+      "\t{",
+      "\t\treturn false;",
+      "\t}",
+      "",
+      "\t/**",
+      "\t * Determine whether the user can permanently delete the model.",
+      "\t */",
+      "\tpublic function forceDelete(User \\$user, $2 \\$$5): bool",
+      "\t{",
+      "\t\treturn false;",
+      "\t}",
+      "}"
+    ],
+    "description": "Policy class with the standard abilities",
+    "isFileTemplate": true
+  },
+  "Policy ability": {
+    "prefix": "lv:policy-method",
+    "body": [
+      "/**",
+      " * Determine whether the user can ${1:update} the ${2:post}.",
+      " */",
+      "public function $1(\\App\\Models\\User \\$user, ${3:\\App\\Models\\Post} \\$$2): bool",
+      "{",
+      "\treturn \\$user->id === \\$$2->${4:user_id};",
+      "}"
+    ],
+    "description": "Single policy method comparing ownership"
+  },
+  "Gate::define()": {
+    "prefix": "lv:gate-define",
+    "body": [
+      "\\Illuminate\\Support\\Facades\\Gate::define('${1:update-post}', function (\\App\\Models\\User \\$user, ${2:\\App\\Models\\Post} \\$${3:post}) {",
+      "\treturn \\$user->id === \\$$3->${4:user_id};",
+      "});"
+    ],
+    "description": "Define a gate, usually in AppServiceProvider::boot()"
+  },
+  "Gate::authorize()": {
+    "prefix": "lv:authorize",
+    "body": [
+      "\\Illuminate\\Support\\Facades\\Gate::authorize('${1:update}', \\$${2:post});"
+    ],
+    "description": "Authorize an action and throw a 403 if it is denied"
+  },
+  "$user->can() check": {
+    "prefix": "lv:can",
+    "body": [
+      "if (\\$request->user()->${1|cannot,can|}('${2:update}', \\$${3:post})) {",
+      "\t${4:abort(403);}",
+      "}"
+    ],
+    "description": "Check an ability on the current user"
+  }
+}

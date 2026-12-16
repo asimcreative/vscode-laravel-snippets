@@ -53,6 +53,10 @@
       {
         "language": "php",
         "path": "./snippets/php/database.json"
+      },
+      {
+        "language": "php",
+        "path": "./snippets/php/authorization.json"
       }
     ]
   }
