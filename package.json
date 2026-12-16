@@ -73,6 +73,10 @@
       {
         "language": "php",
         "path": "./snippets/php/routes.json"
+      },
+      {
+        "language": "php",
+        "path": "./snippets/php/tests.json"
       }
     ]
   }

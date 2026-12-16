@@ -1,0 +1,179 @@
+{
+  "Pest test()": {
+    "prefix": "lv:pest-test",
+    "body": [
+      "test('${1:it does something}', function () {",
+      "\t$0",
+      "});"
+    ],
+    "description": "Pest test() closure"
+  },
+  "Pest it()": {
+    "prefix": "lv:pest-it",
+    "body": [
+      "it('${1:does something}', function () {",
+      "\t$0",
+      "});"
+    ],
+    "description": "Pest it() closure"
+  },
+  "Pest describe()": {
+    "prefix": "lv:pest-describe",
+    "body": [
+      "describe('${1:feature}', function () {",
+      "\t$0",
+      "});"
+    ],
+    "description": "Group Pest tests"
+  },
+  "Pest beforeEach()": {
+    "prefix": "lv:pest-before-each",
+    "body": [
+      "beforeEach(function () {",
+      "\t$0",
+      "});"
+    ],
+    "description": "Run setup code before each test"
+  },
+  "Pest expect()": {
+    "prefix": "lv:pest-expect",
+    "body": [
+      "expect(\\$${1:value})->${2|toBe,toEqual,toBeTrue,toBeFalse,toBeNull,toBeEmpty,toContain,toHaveCount,toBeInstanceOf,toMatchArray|}($0);"
+    ],
+    "description": "Pest expectation with a choice of matchers"
+  },
+  "Pest test with dataset": {
+    "prefix": "lv:pest-dataset",
+    "body": [
+      "it('${1:accepts valid emails}', function (string \\$${2:email}) {",
+      "\t$0",
+      "})->with([",
+      "\t${3:'enunomaduro@gmail.com', 'other@example.com'},",
+      "]);"
+    ],
+    "description": "Run a Pest test once per dataset value"
+  },
+  "Pest HTTP test": {
+    "prefix": "lv:pest-feature",
+    "body": [
+      "it('${1:returns a successful response}', function () {",
+      "\t\\$response = \\$this->get('${2:/}');",
+      "",
+      "\t\\$response->${3|assertOk,assertCreated,assertNoContent,assertRedirect,assertForbidden,assertNotFound,assertUnauthorized|}();",
+      "});"
+    ],
+    "description": "Pest test that requests a URI and asserts the response"
+  },
+  "PHPUnit feature test": {
+    "prefix": "lv:phpunit-feature",
+    "body": [
+      "<?php",
+      "",
+      "namespace ${1:Tests\\Feature};",
+      "",
+      "use Illuminate\\Foundation\\Testing\\RefreshDatabase;",
+      "use Tests\\TestCase;",
+      "",
+      "class ${2:$TM_FILENAME_BASE} extends TestCase",
+      "{",
+      "\tuse RefreshDatabase;",
+      "",
+      "\tpublic function test_${3:the_page_loads}(): void",
+      "\t{",
+      "\t\t\\$response = \\$this->get('${4:/}');",
+      "",
+      "\t\t\\$response->assertOk();$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Feature test class using RefreshDatabase",
+    "isFileTemplate": true
+  },
+  "PHPUnit unit test": {
+    "prefix": "lv:phpunit-unit",
+    "body": [
+      "<?php",
+      "",
+      "namespace ${1:Tests\\Unit};",
+      "",
+      "use PHPUnit\\Framework\\TestCase;",
+      "",
+      "class ${2:$TM_FILENAME_BASE} extends TestCase",
+      "{",
+      "\tpublic function test_${3:it_works}(): void",
+      "\t{",
+      "\t\t${4:\\$this->assertTrue(true);}$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Unit test class extending PHPUnit's TestCase",
+    "isFileTemplate": true
+  },
+  "PHPUnit test method": {
+    "prefix": "lv:phpunit-method",
+    "body": [
+      "public function test_${1:it_does_something}(): void",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Test method using the test_ prefix"
+  },
+  "PHPUnit #[Test] method": {
+    "prefix": "lv:phpunit-attribute",
+    "body": [
+      "#[\\PHPUnit\\Framework\\Attributes\\Test]",
+      "public function ${1:it_does_something}(): void",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Test method marked with the #[Test] attribute (doc-comment @test is gone in PHPUnit 12)"
+  },
+  "PHPUnit data provider": {
+    "prefix": "lv:phpunit-data-provider",
+    "body": [
+      "#[\\PHPUnit\\Framework\\Attributes\\DataProvider('${2:emailProvider}')]",
+      "public function test_${1:it_validates_emails}(string \\$${3:email}): void",
+      "{",
+      "\t$0",
+      "}",
+      "",
+      "public static function $2(): array",
+      "{",
+      "\treturn [",
+      "\t\t${4:['taylor@example.com'],",
+      "\t\t['nuno@example.com'],}",
+      "\t];",
+      "}"
+    ],
+    "description": "Test method fed by a static data provider"
+  },
+  "actingAs() request": {
+    "prefix": "lv:acting-as",
+    "body": [
+      "\\$user = ${1:\\App\\Models\\User}::factory()->create();",
+      "",
+      "\\$response = \\$this->actingAs(\\$user)->get('${2:/dashboard}');",
+      "",
+      "\\$response->assertOk();$0"
+    ],
+    "description": "Authenticate a user and make a request (Pest or PHPUnit)"
+  },
+  "assertDatabaseHas()": {
+    "prefix": "lv:assert-database-has",
+    "body": [
+      "\\$this->assertDatabaseHas('${1:users}', [",
+      "\t'${2:email}' => '${3:sally@example.com}',$0",
+      "]);"
+    ],
+    "description": "Assert that a table contains matching rows"
+  },
+  "Facade fake()": {
+    "prefix": "lv:fake",
+    "body": [
+      "\\Illuminate\\Support\\Facades\\\\${1|Queue,Bus,Event,Mail,Notification,Storage,Http|}::fake();"
+    ],
+    "description": "Swap a facade for its test fake"
+  }
+}
