@@ -33,6 +33,11 @@
     "snippets"
   ],
   "contributes": {
-    "snippets": []
+    "snippets": [
+      {
+        "language": "php",
+        "path": "./snippets/php/controllers.json"
+      }
+    ]
   }
 }
