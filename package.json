@@ -4,6 +4,11 @@
   "description": "Snippets for Laravel 12 and 13: controllers, Eloquent, migrations, tests, Blade and Livewire 3.",
   "version": "1.0.0",
   "publisher": "asimcreative",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#030807",
+    "theme": "dark"
+  },
   "author": {
     "name": "Muhammad Asim Saleem",
     "url": "https://www.asimsaleem.dev"
@@ -33,7 +38,8 @@
     "snippets"
   ],
   "scripts": {
-    "test": "node --test \"tests/*.test.mjs\""
+    "test": "node --test \"tests/*.test.mjs\"",
+    "package": "npx --yes @vscode/vsce package"
   },
   "contributes": {
     "snippets": [
