@@ -1,0 +1,38 @@
+{
+  "name": "laravel-modern-snippets",
+  "displayName": "Laravel Modern Snippets",
+  "description": "Snippets for Laravel 12 and 13: controllers, Eloquent, migrations, tests, Blade and Livewire 3.",
+  "version": "1.0.0",
+  "publisher": "asimcreative",
+  "author": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/asimcreative/vscode-laravel-snippets#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/vscode-laravel-snippets.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asimcreative/vscode-laravel-snippets/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "keywords": [
+    "laravel",
+    "php",
+    "blade",
+    "livewire",
+    "eloquent",
+    "pest",
+    "snippets"
+  ],
+  "contributes": {
+    "snippets": []
+  }
+}
