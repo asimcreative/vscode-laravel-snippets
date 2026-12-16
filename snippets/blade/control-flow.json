@@ -1,0 +1,139 @@
+{
+  "@if": {
+    "prefix": "bl:if",
+    "body": [
+      "@if (${1:\\$condition})",
+      "\t$0",
+      "@endif"
+    ],
+    "description": "@if block for a condition"
+  },
+  "@if @else": {
+    "prefix": "bl:if-else",
+    "body": [
+      "@if (${1:\\$condition})",
+      "\t${2}",
+      "@else",
+      "\t$0",
+      "@endif"
+    ],
+    "description": "@if block with an @else branch"
+  },
+  "@elseif": {
+    "prefix": "bl:elseif",
+    "body": [
+      "@elseif (${1:\\$condition})",
+      "\t$0"
+    ],
+    "description": "@elseif branch inside an @if block"
+  },
+  "@unless": {
+    "prefix": "bl:unless",
+    "body": [
+      "@unless (${1:Auth::check()})",
+      "\t$0",
+      "@endunless"
+    ],
+    "description": "@unless block, the inverse of @if"
+  },
+  "@isset": {
+    "prefix": "bl:isset",
+    "body": [
+      "@isset(\\$${1:records})",
+      "\t$0",
+      "@endisset"
+    ],
+    "description": "Render when a variable is defined and not null"
+  },
+  "@empty": {
+    "prefix": "bl:empty",
+    "body": [
+      "@empty(\\$${1:records})",
+      "\t$0",
+      "@endempty"
+    ],
+    "description": "Render when a variable is empty"
+  },
+  "@switch": {
+    "prefix": "bl:switch",
+    "body": [
+      "@switch(\\$${1:status})",
+      "\t@case(${2:'active'})",
+      "\t\t$0",
+      "\t\t@break",
+      "",
+      "\t@default",
+      "\t\t${3}",
+      "@endswitch"
+    ],
+    "description": "@switch with a @case and @default"
+  },
+  "@foreach": {
+    "prefix": "bl:foreach",
+    "body": [
+      "@foreach (\\$${1:items} as \\$${2:item})",
+      "\t$0",
+      "@endforeach"
+    ],
+    "description": "Loop over a collection or array"
+  },
+  "@foreach with key": {
+    "prefix": "bl:foreach-key",
+    "body": [
+      "@foreach (\\$${1:items} as \\$${2:key} => \\$${3:value})",
+      "\t$0",
+      "@endforeach"
+    ],
+    "description": "Loop with both key and value"
+  },
+  "@forelse": {
+    "prefix": "bl:forelse",
+    "body": [
+      "@forelse (\\$${1:items} as \\$${2:item})",
+      "\t$0",
+      "@empty",
+      "\t${3:<p>No items found.</p>}",
+      "@endforelse"
+    ],
+    "description": "Loop with an @empty fallback"
+  },
+  "@for": {
+    "prefix": "bl:for",
+    "body": [
+      "@for (\\$${1:i} = 0; \\$$1 < ${2:10}; \\$$1++)",
+      "\t$0",
+      "@endfor"
+    ],
+    "description": "Counting @for loop"
+  },
+  "@while": {
+    "prefix": "bl:while",
+    "body": [
+      "@while (${1:true})",
+      "\t$0",
+      "@endwhile"
+    ],
+    "description": "@while loop with a condition"
+  },
+  "$loop variable": {
+    "prefix": "bl:loop",
+    "body": [
+      "{{ \\$loop->${1|index,iteration,remaining,count,first,last,even,odd,depth|} }}"
+    ],
+    "description": "Property of the $loop variable inside @foreach"
+  },
+  "@continue": {
+    "prefix": "bl:continue",
+    "body": [
+      "@continue${1:(\\$${2:item}->hidden)}"
+    ],
+    "description": "Skip the current iteration, optionally on a condition"
+  },
+  "@break": {
+    "prefix": "bl:break",
+    "body": [
+      "@break${1:(\\$${2:item}->number === 5)}"
+    ],
+    "description": "Stop the loop, optionally on a condition"
+  }
+}

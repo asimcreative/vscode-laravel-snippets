@@ -81,6 +81,14 @@
       {
         "language": "php",
         "path": "./snippets/php/livewire.json"
+      },
+      {
+        "language": "blade",
+        "path": "./snippets/blade/control-flow.json"
+      },
+      {
+        "language": "blade",
+        "path": "./snippets/blade/auth.json"
       }
     ]
   }
