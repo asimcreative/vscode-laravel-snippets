@@ -1,0 +1,62 @@
+{
+  "Component tag": {
+    "prefix": "bl:component",
+    "body": [
+      "<x-${1:alert}${2: type=\"${3:error}\"}>",
+      "\t$0",
+      "</x-$1>"
+    ],
+    "description": "Blade component with a body"
+  },
+  "Self-closing component tag": {
+    "prefix": "bl:component-self",
+    "body": [
+      "<x-${1:alert}${2: :message=\"\\$${3:message}\"} />"
+    ],
+    "description": "Blade component without a body"
+  },
+  "Named slot": {
+    "prefix": "bl:slot",
+    "body": [
+      "<x-slot:${1:title}>",
+      "\t$0",
+      "</x-slot>"
+    ],
+    "description": "Named slot inside a component tag"
+  },
+  "@props": {
+    "prefix": "bl:props",
+    "body": [
+      "@props([${1:'type' => 'info', 'message'}])"
+    ],
+    "description": "Declare component props with defaults"
+  },
+  "@aware": {
+    "prefix": "bl:aware",
+    "body": [
+      "@aware([${1:'color' => 'gray'}])"
+    ],
+    "description": "Read a prop from a parent component"
+  },
+  "$attributes->merge()": {
+    "prefix": "bl:attributes",
+    "body": [
+      "{{ \\$attributes->merge(['class' => '${1:alert alert-info}']) }}"
+    ],
+    "description": "Merge classes into the component attribute bag"
+  },
+  "@class": {
+    "prefix": "bl:class",
+    "body": [
+      "@class([${1:'p-4', 'font-bold' => \\$active}])"
+    ],
+    "description": "Conditional CSS classes"
+  },
+  "@style": {
+    "prefix": "bl:style",
+    "body": [
+      "@style([${1:'background-color: red', 'font-weight: bold' => \\$active}])"
+    ],
+    "description": "Conditional inline styles"
+  }
+}

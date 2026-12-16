@@ -93,6 +93,14 @@
       {
         "language": "blade",
         "path": "./snippets/blade/forms.json"
+      },
+      {
+        "language": "blade",
+        "path": "./snippets/blade/layouts.json"
+      },
+      {
+        "language": "blade",
+        "path": "./snippets/blade/components.json"
       }
     ]
   }

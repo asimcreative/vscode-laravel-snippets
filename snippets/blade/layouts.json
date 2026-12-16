@@ -1,0 +1,104 @@
+{
+  "@extends": {
+    "prefix": "bl:extends",
+    "body": [
+      "@extends('${1:layouts.app}')"
+    ],
+    "description": "Extend a layout"
+  },
+  "@section": {
+    "prefix": "bl:section",
+    "body": [
+      "@section('${1:content}')",
+      "\t$0",
+      "@endsection"
+    ],
+    "description": "Section block for a layout"
+  },
+  "@section inline": {
+    "prefix": "bl:section-inline",
+    "body": [
+      "@section('${1:title}', '${2:Page Title}')"
+    ],
+    "description": "Section with a short inline value"
+  },
+  "@yield": {
+    "prefix": "bl:yield",
+    "body": [
+      "@yield('${1:content}'${2:, '${3:Default}'})"
+    ],
+    "description": "Output a section in a layout"
+  },
+  "@include": {
+    "prefix": "bl:include",
+    "body": [
+      "@include('${1:partials.header}'${2:, ['${3:status}' => '${4:complete}']})"
+    ],
+    "description": "Include a partial view"
+  },
+  "@includeWhen": {
+    "prefix": "bl:include-when",
+    "body": [
+      "@includeWhen(${1:\\$boolean}, '${2:view.name}'${3:, ['${4:status}' => '${5:complete}']})"
+    ],
+    "description": "Include a view when a condition is true"
+  },
+  "@includeIf": {
+    "prefix": "bl:include-if",
+    "body": [
+      "@includeIf('${1:view.name}'${2:, ['${3:status}' => '${4:complete}']})"
+    ],
+    "description": "Include a view only if it exists"
+  },
+  "@push": {
+    "prefix": "bl:push",
+    "body": [
+      "@push('${1:scripts}')",
+      "\t$0",
+      "@endpush"
+    ],
+    "description": "Push content onto a stack"
+  },
+  "@stack": {
+    "prefix": "bl:stack",
+    "body": [
+      "@stack('${1:scripts}')"
+    ],
+    "description": "Render a stack"
+  },
+  "@once": {
+    "prefix": "bl:once",
+    "body": [
+      "@once",
+      "\t$0",
+      "@endonce"
+    ],
+    "description": "Render a block only once per request"
+  },
+  "@vite": {
+    "prefix": "bl:vite",
+    "body": [
+      "@vite([${1:'resources/css/app.css', 'resources/js/app.js'}])"
+    ],
+    "description": "Load Vite assets"
+  },
+  "HTML5 layout": {
+    "prefix": "bl:html5",
+    "body": [
+      "<!DOCTYPE html>",
+      "<html lang=\"{{ str_replace('_', '-', app()->getLocale()) }}\">",
+      "<head>",
+      "\t<meta charset=\"utf-8\">",
+      "\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "\t<meta name=\"csrf-token\" content=\"{{ csrf_token() }}\">",
+      "\t<title>{{ \\$title ?? config('app.name') }}</title>",
+      "\t@vite(['resources/css/app.css', 'resources/js/app.js'])",
+      "</head>",
+      "<body>",
+      "\t{{ \\$slot }}$0",
+      "</body>",
+      "</html>"
+    ],
+    "description": "Layout skeleton with CSRF meta, @vite and a slot"
+  }
+}
