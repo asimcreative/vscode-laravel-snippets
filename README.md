@@ -1,5 +1,7 @@
 # Laravel Modern Snippets for VS Code
 
+[![CI](https://github.com/asimcreative/vscode-laravel-snippets/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/vscode-laravel-snippets/actions/workflows/ci.yml)
+
 Snippets for **Laravel 12 and 13**: controllers, form requests, Eloquent models and relationships, migrations, factories, policies, jobs, events, notifications, mailables, middleware, routes, Pest and PHPUnit tests, Blade directives and components, and the basics of **Livewire 3**.
 
 It is a snippets-only extension: no code runs in your editor, nothing to configure.
