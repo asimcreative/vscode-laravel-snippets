@@ -1,10 +1,21 @@
-# Laravel Modern Snippets for VS Code
+# Laravel Modern Snippets for VS Code: Laravel 12 and 13, Blade and Livewire 3
+
+Laravel Modern Snippets is a free, open-source VS Code extension for Laravel developers that inserts current Laravel 12 and 13 code: controllers, form requests, Eloquent models and relationships, migrations, factories, policies, jobs, events, notifications, mailables, middleware, routes, Pest and PHPUnit tests, Blade directives and components, and the basics of **Livewire 3**. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
+
+**Install:** download the VSIX from the [latest release](https://github.com/asimcreative/vscode-laravel-snippets/releases/latest), then run `code --install-extension laravel-modern-snippets-1.0.1.vsix`
 
 [![CI](https://github.com/asimcreative/vscode-laravel-snippets/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/vscode-laravel-snippets/actions/workflows/ci.yml)
 
-Snippets for **Laravel 12 and 13**: controllers, form requests, Eloquent models and relationships, migrations, factories, policies, jobs, events, notifications, mailables, middleware, routes, Pest and PHPUnit tests, Blade directives and components, and the basics of **Livewire 3**.
-
 It is a snippets-only extension: no code runs in your editor, nothing to configure.
+
+## Features
+
+- **204 snippets**: 127 for PHP files and 77 for Blade templates, listed in full under [All snippets](#all-snippets).
+- **Three short prefixes**: `lv:` for Laravel PHP, `bl:` for Blade and `lw:` for Livewire 3.
+- **Matches what `php artisan make:*` generates today**, not Laravel 5 to 8 code (details below).
+- **Tab stops with sensible defaults** and choice lists for things like the HTTP verb or column type; class names default to the file name.
+- **Whole-file templates** for classes, migrations and tests via **Snippets: Populate File from Snippet**.
+- **Tested**: every PHP snippet, expanded with its defaults, passes `php -l` in the test suite.
 
 ## Why another Laravel snippet pack?
 
@@ -418,6 +429,28 @@ Language: `blade` · file: [`snippets/blade/livewire.json`](snippets/blade/livew
 | `lw:confirm` | wire:confirm | Ask for confirmation before running an action |
 
 <!-- snippets:end -->
+
+## FAQ
+
+### Which Laravel versions are supported?
+
+Laravel 12 and 13. Everything works on both, except `lv:model-attributes`, which needs Laravel 13 for the `#[Table]`, `#[Fillable]` and `#[Hidden]` model attributes.
+
+### Is the extension on the VS Code Marketplace?
+
+Not yet. Install the VSIX from [GitHub Releases](https://github.com/asimcreative/vscode-laravel-snippets/releases/latest), build it yourself with `npx @vscode/vsce package`, or copy the snippets you want into your own user snippets (see [Install](#install)).
+
+### Why do the Blade snippets not show up?
+
+VS Code has no built-in Blade language mode, and the `bl:` and Blade `lw:` snippets are contributed for the `blade` language. Install an extension that provides it, such as the official Laravel extension. The PHP snippets work in any `.php` file.
+
+### Does it support Livewire and Pest?
+
+Yes. The `lw:` snippets cover Livewire 3 component classes and `wire:` attributes, and the test snippets cover Pest as well as PHPUnit 11 and 12.
+
+### Is it free?
+
+Yes. It is open source under the MIT license, and it only contributes snippets, so no code runs in your editor.
 
 ## Tests
 
