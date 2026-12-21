@@ -171,6 +171,29 @@
     "description": "Console command with $signature and $description",
     "isFileTemplate": true
   },
+  "Schedule::command()": {
+    "prefix": "lv:schedule",
+    "body": [
+      "\\Illuminate\\Support\\Facades\\Schedule::command('${1:app:send-emails}')->${2|everyMinute(),everyFiveMinutes(),everyFifteenMinutes(),hourly(),daily(),weekly(),monthly()|}${3:->withoutOverlapping()};"
+    ],
+    "description": "Schedule an Artisan command in routes/console.php"
+  },
+  "Schedule::job()": {
+    "prefix": "lv:schedule-job",
+    "body": [
+      "\\Illuminate\\Support\\Facades\\Schedule::job(new ${1:\\App\\Jobs\\Heartbeat}${2:, '${3:default}'})->${4|everyMinute(),everyFiveMinutes(),everyFifteenMinutes(),hourly(),daily(),weekly(),monthly()|};"
+    ],
+    "description": "Schedule a queued job, optionally on a named queue"
+  },
+  "Schedule::call()": {
+    "prefix": "lv:schedule-call",
+    "body": [
+      "\\Illuminate\\Support\\Facades\\Schedule::call(function () {",
+      "\t$0",
+      "})->name('${1:prune-drafts}')->dailyAt('${2:02:00}');"
+    ],
+    "description": "Schedule a closure with a name and a time of day"
+  },
   "abort_unless()": {
     "prefix": "lv:abort-unless",
     "body": [

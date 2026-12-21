@@ -24,7 +24,7 @@ export const TITLES = {
   'snippets/php/authorization.json': 'Authorization',
   'snippets/php/queues-events.json': 'Jobs and events',
   'snippets/php/notifications-mail.json': 'Notifications and mail',
-  'snippets/php/http.json': 'Middleware, providers, resources and commands',
+  'snippets/php/http.json': 'Middleware, providers, resources, commands and scheduling',
   'snippets/php/routes.json': 'Routes',
   'snippets/php/tests.json': 'Tests: Pest and PHPUnit',
   'snippets/php/livewire.json': 'Livewire 3: component classes',
