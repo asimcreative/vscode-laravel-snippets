@@ -11,6 +11,12 @@ test('README snippet table is in sync with the snippet files (run npm run docs)'
   assert.equal(updateReadme(readme, renderTable()), readme);
 });
 
+test('the feature list states the same snippet counts as the table', () => {
+  const counts = /\*\*(\d+) snippets\*\*: (\d+) for PHP files and (\d+) for Blade templates/;
+  const [feature] = readme.match(new RegExp(`^- ${counts.source}`, 'm'));
+  assert.equal(feature.slice(2), renderTable().match(counts)[0]);
+});
+
 test('every snippet file has a README section title', () => {
   for (const file of loadContributions().files) assert.ok(TITLES[file.path], `${file.path} has no title`);
 });

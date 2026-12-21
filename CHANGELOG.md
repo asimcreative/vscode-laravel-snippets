@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+### Added
+
+- Four Eloquent snippets: `lv:observer` (observer class), `lv:observed-by` (the `#[ObservedBy]` attribute that registers it), `lv:cast` (custom cast class) and `lv:enum` (backed enum, for example for a cast).
+
 ## 1.0.1 - 2026-12-16
 
 ### Fixed

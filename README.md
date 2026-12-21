@@ -10,7 +10,7 @@ It is a snippets-only extension: no code runs in your editor, nothing to configu
 
 ## Features
 
-- **204 snippets**: 127 for PHP files and 77 for Blade templates, listed in full under [All snippets](#all-snippets).
+- **208 snippets**: 131 for PHP files and 77 for Blade templates, listed in full under [All snippets](#all-snippets).
 - **Three short prefixes**: `lv:` for Laravel PHP, `bl:` for Blade and `lw:` for Livewire 3.
 - **Matches what `php artisan make:*` generates today**, not Laravel 5 to 8 code (details below).
 - **Tab stops with sensible defaults** and choice lists for things like the HTTP verb or column type; class names default to the file name.
@@ -89,7 +89,7 @@ The tables below are produced from the snippet files by `npm run docs`, and `npm
 
 <!-- snippets:start -->
 
-**204 snippets**: 127 for PHP files and 77 for Blade templates.
+**208 snippets**: 131 for PHP files and 77 for Blade templates.
 
 ### Controllers
 
@@ -152,6 +152,10 @@ Language: `php` · file: [`snippets/php/models.json`](snippets/php/models.json)
 | `lv:morph-many` | morphMany relationship | One to many polymorphic relationship |
 | `lv:morph-to-many` | morphToMany relationship | Many to many polymorphic relationship |
 | `lv:morphed-by-many` | morphedByMany relationship | Inverse of a many to many polymorphic relationship |
+| `lv:observer` | Model observer | Observer with created, updated, deleted, restored and forceDeleted |
+| `lv:observed-by` | `#[ObservedBy] attribute` | Register an observer on the model class |
+| `lv:cast` | Custom cast | Cast class implementing CastsAttributes |
+| `lv:enum` | Backed enum | String or int backed enum, ready to use in casts() |
 
 ### Migrations
 
