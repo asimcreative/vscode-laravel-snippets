@@ -2,7 +2,7 @@
 
 Laravel Modern Snippets is a free, open-source VS Code extension for Laravel developers that inserts current Laravel 12 and 13 code: controllers, form requests, Eloquent models and relationships, migrations, factories, policies, jobs, events, notifications, mailables, middleware, routes, Pest and PHPUnit tests, Blade directives and components, and the basics of **Livewire 3**. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
-**Install:** download the VSIX from the [latest release](https://github.com/asimcreative/vscode-laravel-snippets/releases/latest), then run `code --install-extension laravel-modern-snippets-1.0.1.vsix`
+**Install:** download the VSIX from the [latest release](https://github.com/asimcreative/vscode-laravel-snippets/releases/latest), then run `code --install-extension laravel-modern-snippets-1.1.0.vsix`
 
 [![CI](https://github.com/asimcreative/vscode-laravel-snippets/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/vscode-laravel-snippets/actions/workflows/ci.yml)
 
@@ -44,10 +44,10 @@ Start typing a prefix and pick from the suggestion list (press `Ctrl+Space` to o
 
 The extension is not on the VS Code Marketplace or Open VSX yet, so install it in one of these ways.
 
-**1. Download the VSIX from GitHub Releases (easiest).** Open the [latest release](https://github.com/asimcreative/vscode-laravel-snippets/releases/latest), download `laravel-modern-snippets-1.0.1.vsix`, then run:
+**1. Download the VSIX from GitHub Releases (easiest).** Open the [latest release](https://github.com/asimcreative/vscode-laravel-snippets/releases/latest), download `laravel-modern-snippets-1.1.0.vsix`, then run:
 
 ```bash
-code --install-extension laravel-modern-snippets-1.0.1.vsix
+code --install-extension laravel-modern-snippets-1.1.0.vsix
 ```
 
 Or open the Extensions view, click the `...` menu and choose **Install from VSIX...**.
@@ -58,7 +58,7 @@ Or open the Extensions view, click the `...` menu and choose **Install from VSIX
 git clone https://github.com/asimcreative/vscode-laravel-snippets.git
 cd vscode-laravel-snippets
 npx @vscode/vsce package   # or: npm run package
-code --install-extension laravel-modern-snippets-1.0.1.vsix
+code --install-extension laravel-modern-snippets-1.1.0.vsix
 ```
 
 **3. Copy the snippets without installing anything.** In VS Code run **Snippets: Configure Snippets**, pick `php` (or `blade`), and paste in the entries you want from the JSON files in [`snippets/php`](snippets/php) (or [`snippets/blade`](snippets/blade)). Updates are then up to you.
