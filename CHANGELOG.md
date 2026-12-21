@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file.
 ### Added
 
 - Four Eloquent snippets: `lv:observer` (observer class), `lv:observed-by` (the `#[ObservedBy]` attribute that registers it), `lv:cast` (custom cast class) and `lv:enum` (backed enum, for example for a cast).
+- Three task scheduling snippets for `routes/console.php`: `lv:schedule` (Artisan command), `lv:schedule-job` (queued job) and `lv:schedule-call` (closure).
 
 ## 1.0.1 - 2026-12-16
 
